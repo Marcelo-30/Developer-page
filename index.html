@@ -3,11 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Primero se pone normalize -->
+    <link rel="preload" href="css/normalize.css" as="style">
+    <link rel="stylesheet" href="css/normalize.css">
+
+    <!-- Luego se pone el CSS personalizado -->
+    <link rel="preload" href="css/styles.css" as="style">
+    <link rel="stylesheet" href="css/styles.css">
     <title>Developer page</title>
 </head>
 <body>
     <header>
-        <h1>Marcelo Medina Canto</h1>
+        <h1 class="my-title">Marcelo Medina  <span>Developer</span></h1>
     </header>
     <nav>
         <a href="#">Inicio</a>
@@ -16,7 +25,7 @@
         <a href="#">Contacto</a>
     </nav>
     <section>
-        <h2>Desarrolldor full stack</h2>
+        <h2>Desarrollador full stack</h2>
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-map-pin"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18.364 4.636a9 9 0 0 1 .203 12.519l-.203 .21l-4.243 4.242a3 3 0 0 1 -4.097 .135l-.144 -.135l-4.244 -4.243a9 9 0 0 1 12.728 -12.728zm-6.364 3.364a3 3 0 1 0 0 6a3 3 0 0 0 0 -6" /></svg>
         <p>Mérida, Yucatán</p>
     </section>
@@ -29,7 +38,7 @@
             </p>
         </section>
         <section>
-            <h3>Aplicacion moviles</h3>
+            <h3>Aplicación móviles</h3>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-apple"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077" /><path d="M12 4a2 2 0 0 0 2 -2a2 2 0 0 0 -2 2" /></svg>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-android"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 10l0 6" /><path d="M20 10l0 6" /><path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" /><path d="M8 3l1 2" /><path d="M16 3l-1 2" /><path d="M9 18l0 3" /><path d="M15 18l0 3" /></svg>
             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur similique consectetur obcaecati quam? Voluptates itaque, ut facere laborum nemo inventore similique commodi architecto recusandae natus nulla autem possimus voluptatibus sint.
@@ -41,11 +50,35 @@
             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur similique consectetur obcaecati quam? Voluptates itaque, ut facere laborum nemo inventore similique commodi architecto recusandae natus nulla autem possimus voluptatibus sint.
             </p>
         </section>
-
+        
     </main>
 
     <section>
         <h2>Contacto</h2>
+        <form>
+            <fieldset>
+                <legend>Llena tus datos de contacto</legend>
+                <div>
+                    <label>Nombre completo</label>
+                    <input type="text" placeholder="Nombre completo">
+                </div>
+                <div>
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="Teléfono">
+                </div>
+                <div>
+                    <label>Correo electrónico</label>
+                    <input type="email" placeholder="Correo electrónico">
+                </div>
+                <div>
+                    <label>Mensaje</label>
+                    <textarea placeholder="Escribe tu mensaje"></textarea>
+                </div>
+                <div>
+                    <input type="submit" value="Enviar">
+                </div>
+            </fieldset>
+        </form>
     </section>
 
     <footer>
