@@ -4,8 +4,8 @@
     --primario:#ffc107;
     --secundario:#0097a7;
     --gris:#757575;
+    --grisClaro:#b6b6b6;
 }
-
 
 html{
     font-size: 62.5%;
@@ -112,3 +112,5 @@ h1, h2, h3{
     align-items: center;
     justify-content: center;
 }
+
+
