@@ -1,116 +1,230 @@
-:root{
-    --blanco: #ffffff;
-    --oscuro: #212121;
-    --primario:#ffc107;
-    --secundario:#0097a7;
-    --gris:#757575;
-    --grisClaro:#b6b6b6;
+:root {
+  --blanco: #ffffff;
+  --oscuro: #212121;
+  --primario: #ffc107;
+  --secundario: #26939f;
+  --gris: #757575;
+  --grisClaro: #b6b6b6;
 }
-
-html{
-    font-size: 62.5%;
+ 
+/* Truco para uniformidad de texto entre navegadores */
+html {
+  font-size: 62.5%;
 }
-
-body{
-    font-size:16px;
+body {
+  font-size: 16px;
+  font-family: "Krub", sans-serif;
+  background-image: linear-gradient (to top, var(--grisClaro) 0%, var(--blanco) 100%);
 }
-
-h1{
-    font-size: 3.8rem;
+ 
+/*Tipografía*/
+ 
+h1 {
+  font-size: 3.8rem;
 }
-
-h2{
-    font-size: 2.8rem;
+ 
+h2 {
+  font-size: 2.8rem;
 }
-
-h3{
-    font-size: 1.8rem;
+ 
+h3 {
+  font-size: 1.8rem;
 }
-
-h1, h2, h3{
-    text-align: center;
+ 
+h1,
+h2,
+h3 {
+  text-align: center;
 }
-
-.my-title{
-    font-size: 3.8rem;
-    text-align: center;
+ 
+.my-title span {
+  font-size: 2rem;
 }
-
-.my-title span{
-    font-size: 2rem;
-    color: var(--gris);
+ 
+.navegacion-principal {
+  /* Margin es por fuera y padding es por dentro */
+  display: flex; /* Flexbox está diseñado para alinear elementos en tus diseños */
+  /* justify-content para FILAS / align-items es para COLUMNAS (flex-direction)*/
+  flex-direction: column;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 2rem;
+  align-items: center;
 }
-
-.navegacion-principal{
-    background-color: var(--secundario);
-    display: flex; 
-    flex-direction: column;
-    justify-content: space-between;
-    font-weight: bold;
-    font-size: 2rem;
-    align-items: center;
+ 
+@media (min-width: 768px) {
+  .navegacion-principal {
+    flex-direction: row;
+  }
 }
-@media (min-width: 768px){
-    .navegacion-principal{
-        flex-direction: row;
-    }
+ 
+/* Al poner el cursor en el hipervínculo*/
+.navegacion-principal a:hover {
+  background-color: var(--primario);
+  color: var(--oscuro);
 }
-
-.navegacion-principal a:hover{
-    background-color: var(--primario);
-    color: var(--oscuro);
+ 
+.navegacion-principal a {
+  color: var(--blanco);
+  text-decoration: none; /* Remueve el estilo subrayado en el texto */
+  padding: 1rem;
 }
-
-.navegacion-principal a{
-    color: var(--blanco);
-    text-decoration: none;
-    padding: 1rem;
+ 
+.contenedor {
+  max-width: 120rem; /* 1200 pixeles porque 1 rem= 10px */
+  /* margin-top: 0; */
+  /* margin-bottom: 0; */
+  /* margin-right: auto; */
+  /* margin-left: auto; */
+  margin: 0 auto;
 }
-
-.contenedor{
-    width: 120rem;
-    margin: 0 auto;
+ 
+.nav-bg {
+  background-color: var(--secundario);
 }
-
-.nav-bg{
-    background-color: var(--secundario);
+ 
+.hero {
+  background-image: url(../img/hero.jpg); /* ../ es para regresar un nivel
+    de directorio ya que la carpeta "img" está afuera de "CSS" */
+  background-repeat: no-repeat; /* Sirve para evitar la repetición de la imagen cuando es pequeña */
+  background-size: cover; /*Sirve para cubir la imagen con todo el tamaño*/
+  height: 450px; /*Alto del elemento hero*/
+  position: relative; /*Para manipular la posición. El padre siempre
+    debe ser relative*/
 }
-
-.hero{
-    background-image: url("../IMG/Hero.jpg");
-    background-position: center;
-    background-size: cover;
-    position: relative;
-    min-height: 45rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.48);
-}
-
+ 
 .contenido-hero {
-    position: relative;
-    z-index: 1;
-    color: var(--blanco);
-    width: min(90%, 80rem);
+  position: absolute; /*Para manipular la posición. El hijo siempre
+    debe ser absolute*/
+  background-color: rgba(0, 0, 0, 0.7);
+  width: 100%;
+  height: 100%;
+  /*Alinear vertical y horizontalmente*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
-
+ 
 .contenido-hero p,
-.contenido-hero h2{
-    color: var(--blanco);
+.contenido-hero h2 {
+  color: var(--blanco);
+}
+ 
+
+.ubicacion svg{
+    transform: translateX(-1px);
 }
 
-.ubicacion{
+.ubicacion {
+  display: flex;
+  align-items: center;
+}
+ 
+.boton {
+  background-color: var(--secundario);
+  color: var(--blanco);
+  text-transform: uppercase; /* Convertir el texto en mayúsculas */
+  text-decoration: none;
+  font-weight: bold;
+  padding: 1rem 3rem;
+  margin-top: 3rem;
+  border-radius: 0.5rem;
+  width: 90%;
+  text-align: center;
+  border:none; /* Remueve el borde del boton dentro del formulario */
+}
+ 
+@media (min-width: 768px) {
+  .boton {
+    width: auto;
+  }
+}
+
+.boton:hover {
+  background-color: var(--primario);
+  color: var(--oscuro);
+  cursor: pointer;
+}
+
+/* Mis servicios */
+@media (min-width: 768px) {
+  .servicios {
+    display: grid;
+    /*Define el area de las columnas */
+    /*grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 60% 20% 20%*/
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.servicio{
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
 }
 
+.servicio h3{
+    color: var(--secundario);
+    font-weight: normal;
+}
 
+.servicio p{
+    /*Interlineado */
+    line-height: 2;
+    text-align: center;
+}
+
+.servicio .iconos{
+    height: 15rem;
+    width:15rem;
+    background-color: var(--primario);
+    border-radius: 50%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* Contactos*/
+.formulario{
+    background-color: var(--gris);
+    width: min(60, 100%);
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.formulario fieldset{
+    border: none;
+}
+
+.formulario legend{
+    text-align: center;
+    font-size:1.8rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    color: var(--primario);
+}
+
+.campo{
+    margin-bottom: 1rem;
+}
+
+.campo label{
+    color : var(--blanco);
+    font-weight: bold;
+    margin-bottom: .5rem;
+    display:block;
+}
+
+.input-text{
+    width: 100%;
+    padding: 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.campo textarea{
+    height: 20rem;
+}
